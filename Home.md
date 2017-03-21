@@ -1,7 +1,7 @@
 Progetto Completo Laravel.
 
 - Va prima reinstallato Laravel con: _composer install_
-- Va creato il _.env_ copiando il _.env.example_ e vanno cambiate le seguenti righe per usare il DB di mysql su XAMPP:  
+- Va creato il _.env_ copiando il _.env.example_ e vanno cambiate le seguenti righe per usare il DB di default di mysql su XAMPP:  
    `DB_HOST=localhost`  
    `DB_DATABASE=mysql`  
    `DB_USERNAME=root`  
