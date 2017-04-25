@@ -1,0 +1,80 @@
+* **Creazione Nuovo Progetto**  
+Dalla root del progetto:  
+`composer create-project --prefer-dist laravel/laravel nomeprogetto`
+
+* **Route d'esempio**  
+Da routes/web.php:  
+```php
+Route::get('/hello', function(){ 
+   return 'Hello World!'; 
+});
+```
+
+* **Creazione Controller**  
+Dalla root del progetto:  
+`php artisan make:controller nomecontroller`
+
+* **Route verso controller**  
+Da routes/web.php:  
+```php
+Route::get('/', [ 'as' => 'home', 'uses' => 'FrontendController@getHome']);
+```
+
+* **Route verso controller parametrica**  
+Da routes/web.php:  
+```php
+Route::get('/book/{id}', [ 'as' => 'bookDetail', 'uses' => 'FrontendController@getBookDetail']);
+```
+
+* **Creazione Nuovo Modello**  
+Dalla root del progetto:  
+`php artisan make:model nomemodel`
+
+* **Definizione Modelli**  
+Partiamo con la creazione delle tabelle tramite le relative migrations. I comandi da eseguire sono:  
+`php artisan make:migration create_books_table`    
+La tabella (books) rappresenta l’entità Book. Tutte le migrations dovranno implementare sia il metodo up che il metodo down. I metodi up si occuperanno della definizione vera a propria della tabella, mentre i down solo della loro eliminazione:
+```php
+class CreateBooksTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('books', function (Blueprint $table) 
+        {
+            $table->increments('id');
+            $table->string('title');
+            $table->integer('author_id')->unsigned();
+            $table->timestamps();
+        });
+
+        Schema::table('books', function (Blueprint $table) 
+        {
+            $table->foreign('author_id')
+                ->references('id')->on('authors')
+                ->onDelete('cascade');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::drop('books');
+    }
+}
+```  
+Una volta definite le migration, lanciamo il comando:  
+`php artisan migrate`  
+e dovremmo ritrovare la tabella sul database.  
+Si passa quindi alla definizione delle classi PHP che rappresentano i modelli. Da linea di comando lanciamo:  
+`php artisan make:model Book`   
+
+ 
