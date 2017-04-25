@@ -20,6 +20,30 @@ Da routes/web.php:
 Route::get('/', [ 'as' => 'home', 'uses' => 'FrontendController@getHome']);
 ```
 
+* **Esempio Controller (notare metodo richiamato prima dalla rotta)**  
+```php
+class FrontendController extends Controller
+{
+    
+    public function getHome()
+    {
+        return View::make('home');
+    }
+
+    public function getPrivatePage()
+    {
+    	return View::make('private');
+    }
+
+    public function addFavouriteBook($bookId)
+    {
+    	Auth::user()->books()->attach(Book::findOrFail($bookId));
+    	return redirect(route('private-page'));
+    }
+
+}
+```
+
 * **Route verso controller parametrica**  
 Da routes/web.php:  
 ```php
@@ -77,4 +101,26 @@ e dovremmo ritrovare la tabella sul database.
 Si passa quindi alla definizione delle classi PHP che rappresentano i modelli. Da linea di comando lanciamo:  
 `php artisan make:model Book`   
 
- 
+* **Esempio di model**
+```php
+class Book extends Model
+{
+    
+    public $fillable = [ 'title', 'author_id' ];
+
+    public static $rules = [
+    	'title' => 'required|min:3|max:200',
+    	'author_id' => 'required'
+    ];
+
+    public function author()
+    {
+    	return $this->belongsTo('Biblios\Author');
+    }
+
+    public function users()
+    {
+    	return $this->belongsToMany('Biblios\User')->withTimestamps();
+    }
+} 
+```
